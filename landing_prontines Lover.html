@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Prontines Lovers | Biblioteca de contenidos</title>
+
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: Arial, Helvetica, sans-serif; background: #f4f4f4; color: #222; }
+
+    .layout { display: grid; grid-template-columns: 260px 1fr; min-height: 100vh; }
+
+    aside { background: #fff; border-right: 1px solid #e5e5e5; padding: 24px; }
+    .logo { font-size: 26px; font-weight: bold; color: #e53935; margin-bottom: 40px; }
+
+    aside nav a { display: block; padding: 12px 10px; margin-bottom: 8px; text-decoration: none; color: #333; border-radius: 8px; }
+    aside nav a.active, aside nav a:hover { background: #ffe3e3; color: #e53935; font-weight: bold; }
+
+    main { background: #e53935; padding: 32px; }
+
+    .topbar { display: flex; justify-content: space-between; align-items: center; color: #fff; margin-bottom: 32px; }
+    .topbar h1 { font-size: 28px; }
+
+    .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 20px; margin-bottom: 32px; }
+
+    .card { background: #fff; border-radius: 16px; padding: 24px; text-align: center; }
+    .card strong { font-size: 18px; display: block; margin-top: 6px; }
+
+    .content { display: grid; grid-template-columns: 1fr; gap: 24px; }
+
+    .panel { background: #fff; border-radius: 16px; padding: 24px; }
+    .panel h3 { margin-bottom: 16px; color: #e53935; }
+
+    button { cursor: pointer; }
+
+    @media (max-width: 900px) {
+      .layout { grid-template-columns: 1fr; }
+      aside { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="layout">
+
+  <aside>
+    <div class="logo">Prontines</div>
+    <nav>
+      <a href="#">Cuadro de mando</a>
+      <a class="active" href="#">Biblioteca de contenidos</a>
+      <a href="#">Publicaciones</a>
+      <a href="#">Calendario</a>
+      <a href="#">Productos</a>
+      <a href="#">Promociones</a>
+      <a href="#">Tiendas</a>
+      <a href="#">Cerrar sesión</a>
+    </nav>
+  </aside>
+
+  <main>
+
+    <div class="topbar">
+      <h1>Biblioteca de contenidos</h1>
+      <div>Filtros: Campaña · Producto · Formato</div>
+    </div>
+
+    <section class="cards">
+      <div class="card"><strong>Fotos</strong><span>Contenido listo</span></div>
+      <div class="card"><strong>Videos</strong><span>Reels y stories</span></div>
+      <div class="card"><strong>Artes</strong><span>Editables</span></div>
+      <div class="card"><strong>Campañas</strong><span>Activas</span></div>
+    </section>
+
+    <section class="content">
+      <div class="panel">
+        <h3>Contenidos disponibles</h3>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px;">
+
+          <div class="card">
+            <img src="https://via.placeholder.com/300x300?text=Promo+Snacks" alt="Promo Snacks Prontines" style="width:100%;border-radius:12px;margin-bottom:10px;" />
+            <strong>Promo Snacks</strong>
+            <p style="font-size:14px;">Instagram · Facebook</p>
+            <button class="useContent" style="margin-top:10px;padding:8px 14px;border:none;border-radius:20px;background:#e53935;color:white;">Usar contenido</button>
+          </div>
+
+          <div class="card">
+            <img src="https://via.placeholder.com/300x300?text=Café+Prontines" alt="Café Prontines" style="width:100%;border-radius:12px;margin-bottom:10px;" />
+            <strong>Café Prontines</strong>
+            <p style="font-size:14px;">Post · Story</p>
+            <button class="useContent" style="margin-top:10px;padding:8px 14px;border:none;border-radius:20px;background:#e53935;color:white;">Usar contenido</button>
+          </div>
+
+          <div class="card">
+            <img src="https://via.placeholder.com/300x300?text=2x1+Bebidas" alt="Promo 2x1 Bebidas" style="width:100%;border-radius:12px;margin-bottom:10px;" />
+            <strong>2x1 Bebidas</strong>
+            <p style="font-size:14px;">Editable</p>
+            <button class="useContent" style="margin-top:10px;padding:8px 14px;border:none;border-radius:20px;background:#e53935;color:white;">Editar y publicar</button>
+          </div>
+
+        </div>
+      </div>
+
+      <div class="panel">
+        <h3>Editor rápido de contenido</h3>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start;">
+          <div>
+            <img id="previewImg" src="https://via.placeholder.com/400x400?text=Preview" alt="Vista previa del contenido" style="width:100%;border-radius:12px;" />
+          </div>
+          <div>
+            <label style="font-size:14px;">Texto promocional</label>
+            <textarea rows="4" style="width:100%;padding:10px;border-radius:8px;border:1px solid #ccc;margin-bottom:12px;">Promo válida en tu tienda Prontines</textarea>
+
+            <label style="font-size:14px;">Precio</label>
+            <input type="text" placeholder="$1.990" style="width:100%;padding:10px;border-radius:8px;border:1px solid #ccc;margin-bottom:12px;" />
+
+            <label style="font-size:14px;">Dirección de la tienda</label>
+            <input type="text" placeholder="Av. Principal 123" style="width:100%;padding:10px;border-radius:8px;border:1px solid #ccc;margin-bottom:20px;" />
+
+            <button style="padding:10px 20px;border:none;border-radius:20px;background:#e53935;color:white;margin-right:10px;">Descargar</button>
+            <button style="padding:10px 20px;border:none;border-radius:20px;background:#333;color:white;">Publicar en redes</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+</div>
+
+<script>
+  const buttons = document.querySelectorAll('.useContent');
+  const previewImg = document.getElementById('previewImg');
+
+  buttons.forEach(button => {
+    button.addEventListener('click', () => {
+      const card = button.closest('.card');
+      const img = card.querySelector('img');
+      if (img) {
+        previewImg.src = img.src;
+        window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
+      }
+    });
+  });
+</script>
+
+</body>
+</html>
